@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>NOVA | ניהול מוצרים</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/client.js" defer></script>
+</head>
+<body>
+    <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="icon-box" viewBox="0 0 24 24"><path d="m3.5 7 8.5-4 8.5 4v10L12 21l-8.5-4V7Z"/><path d="m3.8 7.2 8.2 4 8.2-4M12 11.2V21M7.5 5.1l8.7 4.2"/></symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+        <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a6.5 6.5 0 0 1 10.7-2L20 12M4 12l3.2 5a6.5 6.5 0 0 0 10.7-2"/></symbol>
+        <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-4 3.3 2.5 3.4-3 4.3 3.5"/></symbol>
+        <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v5a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5"/></symbol>
+        <symbol id="icon-archive" viewBox="0 0 24 24"><path d="M4 7.5h16v12H4zM3 4h18v3.5H3zM9 11.5h6"/></symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    </svg>
+
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#overview" aria-label="NOVA — ראש העמוד">
+                <span class="brand-mark"><svg><use href="#icon-box"/></svg></span>
+                <span class="brand-copy"><strong>NOVA</strong><small>PRODUCT STUDIO</small></span>
+            </a>
+
+            <div class="sidebar-caption">סביבת עבודה</div>
+            <nav class="side-nav" aria-label="ניווט ראשי">
+                <a class="nav-item is-active" href="#overview">
+                    <svg><use href="#icon-grid"/></svg><span>סקירה כללית</span>
+                </a>
+                <a class="nav-item" href="#products">
+                    <svg><use href="#icon-box"/></svg><span>המוצרים שלי</span><span class="nav-count" id="nav-count">0</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-spacer"></div>
+            <div class="sidebar-note">
+                <span class="note-icon"><svg><use href="#icon-spark"/></svg></span>
+                <div><strong>קטלוג מסודר</strong><p>כל המוצרים שלך, במקום אחד.</p></div>
+            </div>
+            <div class="connection-state">
+                <span class="connection-dot" id="connection-dot"></span>
+                <span id="connection-label">מתחבר לשרת…</span>
+            </div>
+            <div class="sidebar-footer">NOVA <span>·</span> ניהול מוצרים</div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-location"><span>סביבת עבודה</span><svg><use href="#icon-chevron"/></svg><strong>קטלוג מוצרים</strong></div>
+                <div class="topbar-actions">
+                    <button class="icon-button refresh-button" id="refresh-button" type="button" aria-label="רענון מוצרים" title="רענון">
+                        <svg><use href="#icon-refresh"/></svg>
+                    </button>
+                    <span class="topbar-divider"></span>
+                    <div class="user-chip"><span class="user-avatar">N</span><span class="user-label">מנהל/ת החנות</span></div>
+                </div>
+            </header>
+
+            <main class="page-content" id="overview">
+                <section class="hero-panel">
+                    <div class="hero-copy">
+                        <div class="hero-kicker"><span class="hero-kicker-dot"></span> ניהול מלאי פשוט וברור</div>
+                        <h1>כל המוצרים.<br><span>במקום אחד.</span></h1>
+                        <p>הקטלוג שלך, מסודר ונגיש. הוסיפי מוצרים, עדכני תמונות ושמרי על תמונה מלאה של המלאי.</p>
+                        <button class="button button-lime" type="button" data-open-dialog>
+                            <svg><use href="#icon-plus"/></svg><span>הוספת מוצר חדש</span>
+                        </button>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="art-orbit orbit-one"></div>
+                        <div class="art-orbit orbit-two"></div>
+                        <div class="art-spark spark-one">✳</div>
+                        <div class="art-spark spark-two">✦</div>
+                        <div class="art-card art-card-back"></div>
+                        <div class="art-card art-card-mid"></div>
+                        <div class="art-card art-card-front"><span></span><i></i><b></b></div>
+                        <div class="art-shadow"></div>
+                    </div>
+                    <div class="hero-index">01 <span>/</span> 03</div>
+                </section>
+
+                <section class="stats-grid" aria-label="נתוני קטלוג">
+                    <article class="stat-card stat-primary">
+                        <div class="stat-topline"><span>מוצרים פעילים</span><span class="stat-icon"><svg><use href="#icon-box"/></svg></span></div>
+                        <div class="stat-value" id="stat-total">—</div>
+                        <div class="stat-foot"><span class="stat-indicator"></span><span>מוצגים כרגע בקטלוג</span></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-topline"><span>עם תמונה</span><span class="stat-icon stat-icon-soft"><svg><use href="#icon-image"/></svg></span></div>
+                        <div class="stat-value" id="stat-images">—</div>
+                        <div class="stat-foot"><span>מוצרים עם תמונה זמינה</span></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-topline"><span>מחיר ממוצע</span><span class="stat-icon stat-icon-warm"><svg><use href="#icon-spark"/></svg></span></div>
+                        <div class="stat-value stat-currency" id="stat-average">—</div>
+                        <div class="stat-foot"><span>לפי המוצרים הפעילים</span></div>
+                    </article>
+                </section>
+
+                <section class="catalog-section" id="products">
+                    <div class="section-heading">
+                        <div>
+                            <div class="section-eyebrow">הקטלוג שלך</div>
+                            <h2>המוצרים שלי <span class="heading-count" id="heading-count">0</span></h2>
+                            <p>כל מה שצריך כדי לנהל את המוצרים שלך בקלות.</p>
+                        </div>
+                        <button class="button button-dark" type="button" data-open-dialog>
+                            <svg><use href="#icon-plus"/></svg><span>מוצר חדש</span>
+                        </button>
+                    </div>
+
+                    <div class="catalog-toolbar">
+                        <label class="search-box">
+                            <svg><use href="#icon-search"/></svg>
+                            <input id="search-input" type="search" placeholder="חיפוש לפי שם או תיאור…" autocomplete="off">
+                            <kbd>Ctrl K</kbd>
+                        </label>
+                        <label class="sort-select">
+                            <span>מיון לפי</span>
+                            <select id="sort-select" aria-label="מיון מוצרים">
+                                <option value="newest">העדכניים ביותר</option>
+                                <option value="price-low">מחיר — מהנמוך לגבוה</option>
+                                <option value="price-high">מחיר — מהגבוה לנמוך</option>
+                                <option value="name">שם המוצר</option>
+                            </select>
+                            <svg><use href="#icon-chevron"/></svg>
+                        </label>
+                    </div>
+
+                    <div class="loading-grid" id="loading-state" aria-label="טוען מוצרים">
+                        <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-line wide"></div><div class="skeleton-line"></div></div>
+                        <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-line wide"></div><div class="skeleton-line"></div></div>
+                        <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-line wide"></div><div class="skeleton-line"></div></div>
+                    </div>
+                    <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+                    <div class="empty-state" id="empty-state" hidden>
+                        <div class="empty-illustration"><span class="empty-ring"></span><svg><use href="#icon-box"/></svg><span class="empty-plus">+</span></div>
+                        <div class="section-eyebrow" id="empty-eyebrow">מתחילים כאן</div>
+                        <h3 id="empty-title">הקטלוג שלך מחכה למוצר הראשון</h3>
+                        <p id="empty-description">הוסיפי מוצר חדש כדי להתחיל לבנות קטלוג מסודר ומרשים.</p>
+                        <button class="button button-dark" id="empty-action" type="button" data-open-dialog><svg><use href="#icon-plus"/></svg><span>הוספת מוצר ראשון</span></button>
+                    </div>
+
+                    <div class="error-state" id="error-state" hidden>
+                        <span class="error-icon">!</span>
+                        <h3>לא הצלחנו לטעון את הקטלוג</h3>
+                        <p id="error-message">בדקי שהשרת פעיל ונסי שוב.</p>
+                        <button class="button button-dark" id="retry-button" type="button"><svg><use href="#icon-refresh"/></svg><span>ניסיון נוסף</span></button>
+                    </div>
+
+                    <div class="results-footer" id="results-footer" hidden>
+                        <span id="results-label">מוצגים 0 מוצרים</span>
+                        <span class="footer-note"><span class="connection-dot"></span> הנתונים מתעדכנים מול השרת</span>
+                    </div>
+                </section>
+            </main>
+            <footer class="page-footer"><span>© NOVA Product Studio</span><span>פשוט לנהל. נעים לראות.</span></footer>
+        </div>
+    </div>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+        <form class="dialog-form" id="product-form" enctype="multipart/form-data">
+            <div class="dialog-header">
+                <div>
+                    <div class="section-eyebrow">קטלוג מוצרים</div>
+                    <h2 id="dialog-title">הוספת מוצר חדש</h2>
+                    <p>מלאי את הפרטים ונוסיף אותו לקטלוג שלך.</p>
+                </div>
+                <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="סגירה"><svg><use href="#icon-close"/></svg></button>
+            </div>
+
+            <div class="dialog-body">
+                <div class="form-fields">
+                    <label class="form-field">
+                        <span>שם המוצר <i>*</i></span>
+                        <input name="name" type="text" maxlength="100" placeholder="לדוגמה: אגרטל קרמיקה" required>
+                    </label>
+                    <label class="form-field">
+                        <span>מחיר <i>*</i></span>
+                        <div class="price-input-wrap"><span>₪</span><input name="price" type="number" min="10" step="0.01" placeholder="0.00" required></div>
+                        <small>המחיר המינימלי הוא 10 ₪</small>
+                    </label>
+                    <label class="form-field">
+                        <span>תיאור <em>אופציונלי</em></span>
+                        <textarea name="description" rows="4" maxlength="500" placeholder="כמה מילים על המוצר…"></textarea>
+                    </label>
+                </div>
+
+                <div class="form-upload-column">
+                    <span class="upload-label">תמונת מוצר <i>*</i></span>
+                    <label class="upload-zone" id="upload-zone">
+                        <input id="image-input" name="image" type="file" accept="image/*" required>
+                        <img id="image-preview" alt="תצוגה מקדימה של תמונת המוצר" hidden>
+                        <span class="upload-placeholder" id="upload-placeholder">
+                            <span class="upload-icon"><svg><use href="#icon-upload"/></svg></span>
+                            <strong>לחצי לבחירת תמונה</strong>
+                            <small>קובצי תמונה בלבד · עד 3MB</small>
+                        </span>
+                        <span class="upload-change" id="upload-change" hidden>החלפת תמונה</span>
+                    </label>
+                    <div class="upload-file-name" id="upload-file-name" hidden></div>
+                    <div class="upload-hint"><svg><use href="#icon-image"/></svg><span>תמונה איכותית עוזרת להציג את המוצר בצורה הטובה ביותר.</span></div>
+                </div>
+            </div>
+
+            <div class="form-error" id="form-error" role="alert" hidden></div>
+            <div class="dialog-footer">
+                <button class="button button-quiet" type="button" data-close-dialog>ביטול</button>
+                <button class="button button-dark submit-button" id="submit-button" type="submit"><span class="button-label">שמירת מוצר</span><span class="button-spinner" hidden></span><svg><use href="#icon-arrow"/></svg></button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
